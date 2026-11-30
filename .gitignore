@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.local
+
+# Large portfolio videos
+*.mp4
+*.mov
+*.webm
+*.mkv
+
+# Backup zip
+NB_Portfolio.zip
