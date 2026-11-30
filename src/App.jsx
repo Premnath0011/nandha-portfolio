@@ -35,10 +35,22 @@ const videoAssets = {
     import: "default",
   }),
 };
-const getVideoUrl = (project) =>
-  Object.entries(videoAssets).find(([path]) =>
-    path.endsWith("/" + project.file),
-  )?.[1] || "";
+
+const getVideoUrl = (project) => {
+  // Load Cloudinary URLs directly
+  if (
+    project.file &&
+    (project.file.startsWith("https://") || project.file.startsWith("http://"))
+  ) {
+    return project.file;
+  }
+
+  // Fall back to matching local assets by filename
+  return (
+    Object.entries(videoAssets).find(([path]) => path.endsWith("/" + project.file))?.[1] ||
+    ""
+  );
+};
 
 gsap.registerPlugin(ScrollTrigger);
 const artByCategory = {
